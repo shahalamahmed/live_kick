@@ -15,9 +15,18 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final AsyncValue<List<Match>> liveAsync = ref.watch(liveMatchesProvider);
     final AsyncValue<List<Match>> upcomingAsync = ref.watch(upcomingMatchesProvider);
+    final AsyncValue<List<Match>> nationalAsync = ref.watch(nationalTeamMatchesProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text(AppConstants.appName)),
+      appBar: AppBar(
+        title: const Text(AppConstants.appName),
+        actions: <Widget>[
+          IconButton(
+            onPressed: () => context.push('/admin'),
+            icon: const Icon(Icons.admin_panel_settings_rounded),
+          ),
+        ],
+      ),
       body: RefreshIndicator(
         color: AppTheme.primary,
         onRefresh: () async {
@@ -74,6 +83,28 @@ class HomeScreen extends ConsumerWidget {
                   children: matches.map((Match match) => MatchCard(match: match)).toList(),
                 );
               },
+            ),
+            const SizedBox(height: 12),
+            nationalAsync.when(
+              data: (List<Match> matches) {
+                if (matches.isEmpty) {
+                  return const SizedBox.shrink();
+                }
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    const _SectionHeader(title: 'National Teams Today'),
+                    ...matches.map(
+                      (Match match) => MatchCard(
+                        match: match,
+                        onWatchTap: () => context.push('/stream', extra: match),
+                      ),
+                    ),
+                  ],
+                );
+              },
+              loading: () => const SizedBox.shrink(),
+              error: (Object error, StackTrace stackTrace) => const SizedBox.shrink(),
             ),
           ],
         ),

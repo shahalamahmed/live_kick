@@ -12,6 +12,7 @@ class ScheduleScreen extends ConsumerWidget {
 
   static const List<String> _leagues = <String>[
     'All',
+    'National Teams',
     'Premier League',
     'La Liga',
     'Champions League',

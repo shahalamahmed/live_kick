@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 
 import '../../domain/entities/match.dart';
+import '../../features/admin/presentation/admin_screen.dart';
 import '../../features/highlights/presentation/highlights_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/schedule/presentation/schedule_screen.dart';
@@ -35,6 +36,10 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/stream',
       builder: (context, state) => StreamScreen(match: state.extra! as Match),
+    ),
+    GoRoute(
+      path: '/admin',
+      builder: (context, state) => const AdminScreen(),
     ),
   ],
 );
